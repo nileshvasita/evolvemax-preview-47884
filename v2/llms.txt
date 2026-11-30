@@ -1,0 +1,21 @@
+# EvolveMax
+
+> Max by EvolveMax is a personal AI assistant you text on iMessage or in web chat. It does real work start to finish - email, calendar, Slack, research, browsing, code - remembers you, works while you are away, and evolves into yours.
+
+## What Max does
+- Does the work, not just advice: uses a browser, files, code and connected apps (Gmail, Google Calendar, Slack, GitHub, Google Drive).
+- Researches and builds: browses sites, reads docs, writes code and documents.
+- Runs many jobs at once from your phone and flags what needs you.
+- Remembers your preferences, tools and people.
+- Works while you are away: scheduled tasks, daily digests and alerts.
+- Evolves: ask for a change and Max builds it into itself. Every person gets their own Max, and updates never wipe it.
+- Teams: each person has their own Max, and Maxes can ask each other for what they need.
+
+## Facts
+- Name: Max by EvolveMax (also written Max, EvolveMax). Not related to HBO Max or Apple Max products.
+- How to use it: text on iMessage or use web chat.
+- Safety: Max checks with you before anything important goes out. You choose which apps it connects to.
+- Status: early access, waitlist at https://evolvemax.com/
+
+## Pages
+- [Homepage](https://evolvemax.com/): what Max is, how it works, FAQ, early access signup.
