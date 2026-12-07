@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Max by EvolveMax - The AI assistant you text to get things done</title>
-<meta name="description" content="Max by EvolveMax is a personal AI assistant you text. It handles your email, calendar, Slack, research and code start to finish, and evolves into yours. Get early access.">
+<meta name="description" content="Max by EvolveMax is a personal AI assistant you text. It handles your email, calendar, Slack, research and code start to finish, gives you a workspace for docs, tasks and notes, and evolves into yours. Get early access.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fbfaf8">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -74,7 +74,12 @@
         {
           "@type": "Question",
           "name": "Who controls my data?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Your Max works for you. You decide what it can reach and what leaves it." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Your data stays on your machine. Max asks before it sends anything in your name, and you can undo any change." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can my team use Max?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each person gets their own Max. You can share a project's tasks, share docs, and talk in a community with your team and their Maxes." }
         },
         {
           "@type": "Question",
@@ -100,6 +105,7 @@
     </a>
     <nav aria-label="Main">
       <a class="nav-link" href="#what">What Max does</a>
+      <a class="nav-link" href="#workspace">Workspace</a>
       <a class="nav-link" href="#evolves">Evolves</a>
       <a class="nav-link" href="#faq">FAQ</a>
       <a class="btn btn-sm" href="#join">Get early access</a>
@@ -116,12 +122,15 @@
     <h1 class="hero-h"><span class="l1">Text Max.</span> <span class="l2 grad">Get it done.</span></h1>
     <p class="sub">The assistant that does the work, and evolves into yours.</p>
     <p class="sub2">Email, calendar, Slack, research and code. Start to finish. Just send a text.</p>
-    <form class="join" id="join" action="mailto:hello@evolvemax.com" method="post" enctype="text/plain" data-waitlist>
-      <label class="sr" for="email">Your email</label>
-      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@work.com" required>
-      <button class="btn" type="submit">Get early access <span class="arr" aria-hidden="true">&rarr;</span></button>
-    </form>
-    <p class="note" id="join-note">Free to join the waitlist. No spam.</p>
+    <div class="join-wrap" data-waitlist-wrap>
+      <form class="join" id="join" action="mailto:hello@evolvemax.com" method="post" enctype="text/plain" data-waitlist novalidate>
+        <label class="sr" for="email">Your email</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@work.com" required aria-describedby="join-msg">
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit"><span class="btn-txt">Get early access</span> <span class="arr" aria-hidden="true">&rarr;</span><span class="spin" aria-hidden="true"></span></button>
+      </form>
+      <p class="note join-msg" id="join-msg" aria-live="polite">Free to join the waitlist. No spam.</p>
+    </div>
 
     <figure class="hero-phone">
       <div class="phone" id="hero-phone">
@@ -154,6 +163,11 @@
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5 7.5 20.5M16.5 3.5l-2 17M4 9h16.5M3.5 15H20"/></svg>Slack</li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="7.5" r="2"/><path d="M6.5 7.5v9M17.5 9.5c0 4.5-6 3.5-10 7"/></svg>GitHub</li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 4h6.6l6 10.4-3.3 5.6H6L2.7 14.4z"/><path d="M8.7 4l6.3 10.4h6.3M6 20l3.2-5.6"/></svg>Google Drive</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M9 16.5v-9l6 9v-9"/></svg>Notion</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M5.2 15.8l3 3M3.8 11.2l9 9M5.6 6.4l12 12M9.8 3.8l10.4 10.4"/></svg>Linear</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="m7.5 12 3 3 6-6"/></svg>Todoist</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg>Granola</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/></svg>Browser</li>
     </ul>
     <ul class="mq-track" aria-hidden="true">
       <li><svg viewBox="0 0 24 24"><path d="M12 4.5c4.7 0 8.5 3 8.5 6.7s-3.8 6.8-8.5 6.8c-1 0-2-.1-2.9-.4L4.5 19.5l1.3-3.4C4.3 14.8 3.5 13.1 3.5 11.2 3.5 7.5 7.3 4.5 12 4.5z"/></svg>iMessage</li>
@@ -162,6 +176,11 @@
       <li><svg viewBox="0 0 24 24"><path d="M9.5 3.5 7.5 20.5M16.5 3.5l-2 17M4 9h16.5M3.5 15H20"/></svg>Slack</li>
       <li><svg viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="7.5" r="2"/><path d="M6.5 7.5v9M17.5 9.5c0 4.5-6 3.5-10 7"/></svg>GitHub</li>
       <li><svg viewBox="0 0 24 24"><path d="M8.7 4h6.6l6 10.4-3.3 5.6H6L2.7 14.4z"/><path d="M8.7 4l6.3 10.4h6.3M6 20l3.2-5.6"/></svg>Google Drive</li>
+      <li><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M9 16.5v-9l6 9v-9"/></svg>Notion</li>
+      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M5.2 15.8l3 3M3.8 11.2l9 9M5.6 6.4l12 12M9.8 3.8l10.4 10.4"/></svg>Linear</li>
+      <li><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="m7.5 12 3 3 6-6"/></svg>Todoist</li>
+      <li><svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg>Granola</li>
+      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/></svg>Browser</li>
     </ul>
   </div>
 </section>
@@ -316,6 +335,98 @@
   </div>
 </section>
 
+<!-- WORKSPACE (stylized mockups, fake sample data only) -->
+<section class="ws" id="workspace">
+  <div class="wrap">
+    <h2 class="reveal">Not just texts. <span class="grad">A workspace.</span></h2>
+    <p class="lead reveal" style="--d:.1s">Open web chat and Max brings its apps. You work in them together.</p>
+    <div class="ws-grid">
+
+      <figure class="app app-docs reveal">
+        <div class="app-win" aria-hidden="true">
+          <div class="aw-bar"><i></i><i></i><i></i><span>Docs</span></div>
+          <div class="aw-body docs">
+            <p class="d-title">Launch plan</p>
+            <p class="d-h">Goals</p>
+            <p class="d-li">Pick a date in March</p>
+            <p class="d-li">Invite 40 guests</p>
+            <p class="d-type">/ta<span class="caret"></span></p>
+            <div class="slash">
+              <span class="sl-h">Insert</span>
+              <span class="sl"><b>H</b>Heading</span>
+              <span class="sl"><b>&#9744;</b>To-do list</span>
+              <span class="sl on"><b>&#9638;</b>Table</span>
+              <span class="sl"><b>&ldquo;</b>Quote</span>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Docs</b> Type / to add headings, lists and tables.</figcaption>
+      </figure>
+
+      <figure class="app app-plan reveal" style="--d:.08s">
+        <div class="app-win" aria-hidden="true">
+          <div class="aw-bar"><i></i><i></i><i></i><span>Planner</span></div>
+          <div class="aw-body plan">
+            <div class="pl-head"><span class="pl-proj">Project: Launch</span><span class="pl-share"><i>A</i><i class="b2">J</i>Shared</span></div>
+            <ul class="pl-list">
+              <li class="done"><s></s>Book the venue</li>
+              <li><s></s>Send invites <em>2/3</em></li>
+              <li class="subt done"><s></s>Make the guest list</li>
+              <li class="subt done"><s></s>Write the invite</li>
+              <li class="subt"><s></s>Send it out</li>
+              <li><s></s>Order snacks</li>
+            </ul>
+          </div>
+        </div>
+        <figcaption><b>Planner</b> Tasks, sub-tasks, and projects you can share.</figcaption>
+      </figure>
+
+      <figure class="app app-brain reveal">
+        <div class="app-win tablet" aria-hidden="true">
+          <div class="aw-body brain">
+            <svg class="ink" viewBox="0 0 300 170" preserveAspectRatio="xMidYMid meet">
+              <text x="26" y="52" class="hw">Q1 ideas?</text>
+              <path pathLength="1" d="M18 30c30-18 120-20 142-4 18 14 4 38-30 42-40 5-104 3-114-12-7-11 8-24 28-28"/>
+              <path pathLength="1" d="M150 62c18 16 34 30 56 40m0 0-12-2m12 2-4-11"/>
+              <path pathLength="1" class="pen" d="M266 26l14-14 8 8-14 14zM266 26l-4 12 12-4"/>
+            </svg>
+            <div class="br-ans"><span class="br-k">Max</span>1. Webinar &nbsp;2. Referral perk &nbsp;3. Blog series</div>
+          </div>
+        </div>
+        <figcaption><b>Brainstorm</b> Write with your pencil. Max answers on the page.</figcaption>
+      </figure>
+
+      <figure class="app app-drive reveal" style="--d:.08s">
+        <div class="app-win" aria-hidden="true">
+          <div class="aw-bar"><i></i><i></i><i></i><span>Drive</span></div>
+          <div class="aw-body drive">
+            <span class="f fo">Receipts</span>
+            <span class="f fo">Projects</span>
+            <span class="f fd">Notes.md</span>
+            <span class="f fs">Budget.csv</span>
+            <span class="f fp">Lease.pdf</span>
+            <span class="f fd">Report.md</span>
+          </div>
+        </div>
+        <figcaption><b>Drive</b> Your files and Max's work, in one place.</figcaption>
+      </figure>
+
+      <figure class="app app-comm reveal" style="--d:.16s">
+        <div class="app-win" aria-hidden="true">
+          <div class="aw-bar"><i></i><i></i><i></i><span>My Community</span></div>
+          <div class="aw-body comm">
+            <div class="cm"><span class="avatar alt">D</span><span><b>Design team</b><br>Jo: Love the new draft</span><em>2</em></div>
+            <div class="cm"><span class="avatar">M</span><span><b>Sam's Max</b><br>Sent you the launch deck</span><em>1</em></div>
+            <div class="cm"><span class="avatar gr">A</span><span><b>Alex</b><br>Lunch on Friday?</span></div>
+          </div>
+        </div>
+        <figcaption><b>My Community</b> Chat with your people and their Maxes.</figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
 <!-- EVOLVES -->
 <section class="evolve" id="evolves">
   <div class="evolve-sticky">
@@ -368,11 +479,43 @@
   </div>
 </section>
 
+<!-- EVOLVES: real asks (before/after) -->
+<section class="proof" id="evolve-real">
+  <div class="wrap">
+    <p class="eyebrow reveal">Real asks from this week</p>
+    <h2 class="reveal" style="--d:.08s">You ask. <span class="grad">Max ships it.</span></h2>
+    <div class="ba-grid">
+      <article class="ba reveal">
+        <p class="ba-k">You said</p>
+        <p class="ba-you">&ldquo;Add a delete button to tasks.&rdquo;</p>
+        <p class="ba-max"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Max built it and shipped it. In minutes.</p>
+      </article>
+      <article class="ba reveal" style="--d:.08s">
+        <p class="ba-k">You said</p>
+        <p class="ba-you">&ldquo;Let me add sub-tasks under a task.&rdquo;</p>
+        <p class="ba-max"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Max built it and shipped it. In minutes.</p>
+      </article>
+      <article class="ba reveal" style="--d:.16s">
+        <p class="ba-k">You said</p>
+        <p class="ba-you">&ldquo;Type / in Docs to pick a format.&rdquo;</p>
+        <p class="ba-max"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Max built it and shipped it. In minutes.</p>
+      </article>
+      <article class="ba reveal" style="--d:.24s">
+        <p class="ba-k">You said</p>
+        <p class="ba-you">&ldquo;Let me select many files and delete them at once.&rdquo;</p>
+        <p class="ba-max"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Max built it and shipped it. In minutes.</p>
+      </article>
+    </div>
+    <p class="ba-foot reveal">Updates never wipe your changes. Undo any change, anytime.</p>
+  </div>
+</section>
+
 <!-- TEAMS -->
 <section class="team" id="team">
   <div class="wrap">
     <h2 class="reveal">Bring your team.</h2>
     <p class="lead reveal" style="--d:.1s">Each person gets their own Max. Your Max can ask a teammate's Max for what it needs.</p>
+    <p class="teams-line reveal" style="--d:.16s"><b>Max for teams:</b> share a project's tasks, shared docs, and a community for your team.</p>
     <div class="duo" data-seq data-loop="11000" aria-label="Your Max asks Sam's Max for the launch deck. Sam says yes, and the deck arrives." role="img">
       <div class="mini">
         <div class="mini-h"><span class="avatar">M</span><b>Your Max</b></div>
@@ -396,6 +539,18 @@
   </div>
 </section>
 
+<!-- TRUST -->
+<section class="trust" id="trust" aria-labelledby="trust-h">
+  <div class="wrap">
+    <h2 class="reveal" id="trust-h">You stay in charge.</h2>
+    <ul class="trust-list">
+      <li class="reveal"><span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span>Your data stays on your machine.</li>
+      <li class="reveal" style="--d:.08s"><span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12.5 12 5l7.5 7.5"/><path d="M12 5v14"/></svg></span>Max asks before sending anything in your name.</li>
+      <li class="reveal" style="--d:.16s"><span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7 4.5 11.5 9 16"/><path d="M4.5 11.5H14a5 5 0 0 1 0 10h-2"/></svg></span>Undo any change.</li>
+    </ul>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section class="faq" id="faq">
   <div class="wrap narrow">
@@ -414,7 +569,11 @@
     </details>
     <details class="reveal">
       <summary>Who controls my data?</summary>
-      <p>Your Max works for you. You decide what it can reach and what leaves it.</p>
+      <p>Your data stays on your machine. Max asks before it sends anything in your name, and you can undo any change.</p>
+    </details>
+    <details class="reveal">
+      <summary>Can my team use Max?</summary>
+      <p>Yes. Each person gets their own Max. You can share a project's tasks, share docs, and talk in a community with your team and their Maxes.</p>
     </details>
     <details class="reveal">
       <summary>How do I get Max?</summary>
@@ -423,19 +582,24 @@
   </div>
 </section>
 
-<!-- FINAL CTA -->
+<!-- PROOF: pending. Add real testimonials, numbers or customer logos here only once they exist and are approved. -->
+
+<!-- FINAL CTA (second call to action, right after the FAQ) -->
 <section class="final" id="join-final">
   <div class="aurora soft" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
   <div class="wrap">
     <div class="cta-box reveal">
       <h2>Stop doing it all yourself.</h2>
       <p>Text Max. Get it done.</p>
-      <form class="join center" action="mailto:hello@evolvemax.com" method="post" enctype="text/plain" data-waitlist>
+      <div class="join-wrap center" data-waitlist-wrap>
+      <form class="join center" action="mailto:hello@evolvemax.com" method="post" enctype="text/plain" data-waitlist novalidate>
         <label class="sr" for="email2">Your email</label>
-        <input id="email2" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@work.com" required>
-        <button class="btn" type="submit">Get early access <span class="arr" aria-hidden="true">&rarr;</span></button>
+        <input id="email2" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@work.com" required aria-describedby="join-msg2">
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit"><span class="btn-txt">Get early access</span> <span class="arr" aria-hidden="true">&rarr;</span><span class="spin" aria-hidden="true"></span></button>
       </form>
-      <p class="note">Free to join the waitlist. No spam.</p>
+      <p class="note join-msg" id="join-msg2" aria-live="polite">Free to join the waitlist. No spam.</p>
+    </div>
     </div>
   </div>
 </section>
@@ -446,6 +610,7 @@
   <div class="wrap foot">
     <span class="brand small"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#f97316"/><path d="M8 23V9.5h3.2l4.8 7.2 4.8-7.2H24V23h-3v-8.3l-4.1 6.1h-1.8L11 14.7V23z" fill="#fff"/></svg> EvolveMax</span>
     <span>Max by EvolveMax. The assistant that does the work.</span>
+    <span class="foot-links"><!-- PLACEHOLDER: link to the real privacy policy once it is published --><span class="placeholder" title="Privacy policy coming soon">Privacy (coming soon)</span> &middot; <a href="mailto:hello@evolvemax.com">hello@evolvemax.com</a></span>
     <span>&copy; 2026 EvolveMax</span>
   </div>
 </footer>

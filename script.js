@@ -1,4 +1,4 @@
-/* EvolveMax v3: vanilla JS, no dependencies. Everything degrades to static, readable HTML. */
+/* EvolveMax v4: vanilla JS, no dependencies. Everything degrades to static, readable HTML. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -205,24 +205,68 @@
   onScroll();
 
   /* ---------- waitlist form ---------- */
-  // Opens a pre-filled email to the team. To use a real form endpoint, set data-endpoint on a form to POST JSON there instead.
+  // ============================================================================
+  // WAITLIST_ENDPOINT: the ONE thing to set to start storing signups.
+  // Paste a Formspree form URL here, e.g. 'https://formspree.io/f/abcdwxyz'.
+  // The form POSTs JSON { email, source, page } with Accept: application/json and
+  // treats any 2xx as success. While it is empty, or if a request fails, the page
+  // falls back to a pre-filled email to hello@evolvemax.com (mailto).
+  // ============================================================================
+  var WAITLIST_ENDPOINT = window.EVOLVEMAX_WAITLIST_ENDPOINT || '';
+  var MAILTO = 'hello@evolvemax.com';
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var TICK = '<span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  function mailtoHref(email) {
+    return 'mailto:' + MAILTO + '?subject=' + encodeURIComponent('Early access for Max') +
+      '&body=' + encodeURIComponent('Please add me to the Max early access list: ' + email);
+  }
   $$('form[data-waitlist]').forEach(function (f) {
+    var wrap = f.closest('[data-waitlist-wrap]') || f.parentNode;
+    var input = f.querySelector('input[type=email]'), hp = f.querySelector('.hp');
+    var msg = wrap.querySelector('.join-msg'), defaultMsg = msg ? msg.innerHTML : '';
+    function setMsg(html, err) { if (!msg) return; msg.innerHTML = html; msg.classList.toggle('err', !!err); }
+    function clearErr() { f.classList.remove('invalid'); input.removeAttribute('aria-invalid'); setMsg(defaultMsg, false); }
+    input.addEventListener('input', function () { if (f.classList.contains('invalid')) clearErr(); });
+    function finish(html, cls) {
+      var box = document.createElement('div');
+      box.className = 'join-ok' + (cls ? ' ' + cls : '');
+      box.setAttribute('role', 'status'); box.setAttribute('tabindex', '-1');
+      box.innerHTML = html;
+      wrap.innerHTML = ''; wrap.appendChild(box); box.focus({ preventScroll: true });
+    }
+    function viaMail(email) {
+      location.href = mailtoHref(email);
+      finish(TICK + '<span>Almost there. Your email app opened with a note to us. Press send to join.</span>', 'mail');
+    }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var email = f.querySelector('input[type=email]').value.trim();
-      if (!email) return;
-      var endpoint = f.getAttribute('data-endpoint');
-      var done = function () {
-        f.innerHTML = '<p class="done-msg" role="status">You are on the list. We will be in touch.</p>';
-      };
-      if (endpoint) {
-        fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
-          .then(done).catch(function () { f.submit(); });
-      } else {
-        location.href = 'mailto:hello@evolvemax.com?subject=' + encodeURIComponent('Early access for Max') +
-          '&body=' + encodeURIComponent('Please add me to the Max early access list: ' + email);
-        done();
+      if (f.classList.contains('busy')) return;
+      var email = input.value.trim();
+      if (!EMAIL_RE.test(email)) {
+        f.classList.add('invalid'); input.setAttribute('aria-invalid', 'true');
+        setMsg(email ? 'That email does not look right. Try again.' : 'Please enter your email.', true);
+        input.focus(); return;
       }
+      if (hp && hp.value) { finish(TICK + '<span>Thanks! You are on the list.</span>'); return; }
+      if (!WAITLIST_ENDPOINT) { viaMail(email); return; }
+      f.classList.add('busy'); input.setAttribute('aria-busy', 'true');
+      setMsg('Adding you to the list...', false);
+      var ctrl = 'AbortController' in window ? new AbortController() : null;
+      var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
+      fetch(WAITLIST_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ email: email, source: 'evolvemax-landing-v4', page: location.href }),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        clearTimeout(to);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        finish(TICK + '<span>Thanks! You are on the list. We will email you when your spot opens.</span>');
+      }).catch(function () {
+        clearTimeout(to);
+        f.classList.remove('busy'); input.removeAttribute('aria-busy');
+        setMsg('Sorry, that did not go through. <a href="' + mailtoHref(email) + '">Email us instead</a> or try again.', true);
+      });
     });
   });
 })();
