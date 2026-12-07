@@ -167,6 +167,7 @@
   }
 
   /* ---------- scroll loop: nav, parallax, story progress, evolve progress, word fill ---------- */
+  var hwSteps = $$('.hw-step');
   var nav = $('#nav'), parallax = $$('[data-parallax]'), ticking = false;
   function onScroll() {
     ticking = false;
@@ -191,6 +192,14 @@
       var q = clamp((-r2.top + vh * 0.25) / sp, 0, 1);
       setLearned(Math.min(learnNodes.length, Math.floor(q * (learnNodes.length + 0.6))));
     }
+    hwSteps.forEach(function (st, j) {
+      var lr = st.getBoundingClientRect(), nx = hwSteps[j + 1];
+      var end = nx ? nx.getBoundingClientRect().top : lr.bottom;
+      st.style.setProperty('--sp', clamp((vh * 0.62 - lr.top - 28) / Math.max(1, end - lr.top), 0, 1).toFixed(3));
+      var k = clamp((vh * 0.96 - lr.top) / (vh * 0.4), 0, 1);
+      st.style.setProperty('--k', k.toFixed(3));
+      if (lr.top < vh * 0.74) st.classList.add('on');
+    });
     fills.forEach(function (p) {
       var r = p.getBoundingClientRect();
       if (r.bottom < -50 || r.top > vh + 50) return;

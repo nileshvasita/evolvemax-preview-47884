@@ -289,10 +289,64 @@
   <div class="how-glow" aria-hidden="true" data-parallax="-0.18"></div>
   <div class="wrap">
     <h2 class="kicker reveal">How it works</h2>
-    <ol class="big-steps">
-      <li class="reveal"><h3>Text Max.</h3><p class="fill">Use iMessage or web chat. Ask like you would ask a person.</p></li>
-      <li class="reveal"><h3>Max does the work.</h3><p class="fill">It uses your apps, the web and code, and sees it through.</p></li>
-      <li class="reveal"><h3>You get the result.</h3><p class="fill">It checks with you before anything important goes out.</p></li>
+    <ol class="hw" id="hw">
+      <li class="hw-step" data-step="1">
+        <span class="hw-n" aria-hidden="true">1</span>
+        <div class="hw-copy">
+          <h3>Text Max.</h3>
+          <p class="hw-p">Ask like you would ask a person.</p>
+        </div>
+        <figure class="hw-vis hw-chat-card">
+          <div class="hw-bar"><span class="avatar" aria-hidden="true">M</span><b>Max</b><em>iMessage</em></div>
+          <div class="hw-chat" aria-hidden="true">
+            <p class="b me" style="--i:0">Email Priya the Q3 summary and book us for Friday.</p>
+            <p class="b max hw-typing" style="--i:1"><span class="dots"><i></i><i></i><i></i></span></p>
+            <p class="b max" style="--i:2">On it.</p>
+          </div>
+          <figcaption class="sr">A text chat. You: Email Priya the Q3 summary and book us for Friday. Max: On it.</figcaption>
+        </figure>
+      </li>
+      <li class="hw-step" data-step="2">
+        <span class="hw-n" aria-hidden="true">2</span>
+        <div class="hw-copy">
+          <h3>Max does the work.</h3>
+          <p class="hw-p">Your apps, the web and code. Start to finish.</p>
+        </div>
+        <figure class="hw-vis hw-work-card">
+          <div class="hw-bar"><span class="pulse" aria-hidden="true"></span><b>Max is working</b><em class="hw-count"><span class="c-run">Working</span><span class="c-done">All done</span></em></div>
+          <ul class="hw-rows" aria-hidden="true">
+            <li style="--i:0"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.6 7.2 8.4 6.3 8.4-6.3"/></svg></span><span class="t"><b>Gmail</b>Found Priya&rsquo;s thread</span><span class="ck"></span></li>
+            <li style="--i:1"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="t"><b>Calendar</b>Friday 11:00 is free</span><span class="ck"></span></li>
+            <li style="--i:2"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9.5 3.5 7.5 20.5M16.5 3.5l-2 17M4 9h16.5M3.5 15H20"/></svg></span><span class="t"><b>Slack</b>Checked #launch for updates</span><span class="ck"></span></li>
+            <li style="--i:3"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/></svg></span><span class="t"><b>Browser</b>Pulled the Q3 figures</span><span class="ck"></span></li>
+            <li style="--i:4"><span class="ic"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></span><span class="t"><b>Code</b>Built the summary chart</span><span class="ck"></span></li>
+          </ul>
+          <div class="hw-meter" aria-hidden="true"><i></i></div>
+          <figcaption class="sr">Max works across Gmail, Calendar, Slack, the browser and code. All five jobs show as done.</figcaption>
+        </figure>
+      </li>
+      <li class="hw-step" data-step="3">
+        <span class="hw-n" aria-hidden="true">3</span>
+        <div class="hw-copy">
+          <h3>You get the result.</h3>
+          <p class="hw-p">Max checks with you before anything goes out.</p>
+        </div>
+        <figure class="hw-vis hw-mail-card">
+          <div class="hw-bar"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Draft ready</b><em>Waiting for you</em></div>
+          <div class="hw-mail" aria-hidden="true">
+            <p class="m-row"><span>To</span>Priya Nair</p>
+            <p class="m-row"><span>Subject</span><b>Q3 summary + Friday at 11</b></p>
+            <p class="m-body">Hi Priya, the Q3 summary is attached. I have held Friday at 11:00 for us to go through it. Does that work?</p>
+            <p class="m-files"><span class="chip">Q3-summary.pdf</span><span class="chip">Fri 11:00 invite</span></p>
+          </div>
+          <div class="hw-ask" aria-hidden="true">
+            <span class="q">Send it?</span>
+            <span class="hw-btn ghost">Edit</span>
+            <span class="hw-btn go">Approve &amp; send</span>
+          </div>
+          <figcaption class="sr">A drafted email to Priya with the Q3 summary attached, and an Approve and send button. Nothing is sent until you approve.</figcaption>
+        </figure>
+      </li>
     </ol>
   </div>
 </section>
